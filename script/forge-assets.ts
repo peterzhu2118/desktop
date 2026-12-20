@@ -138,7 +138,8 @@ export function getPackagerConfig(): NonNullable<
       iconPath,
       process.platform === 'darwin' ? 'icon-logo-legacy.icns' : 'icon-logo'
     ),
-    extraResource: [assetsCarPath],
+    // Assets.car is the macOS app icon catalog; Linux has no use for it.
+    extraResource: process.platform === 'linux' ? [] : [assetsCarPath],
     overwrite: true,
     tmpdir: false,
     derefSymlinks: false,

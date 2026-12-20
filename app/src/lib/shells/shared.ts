@@ -76,12 +76,21 @@ export async function getAvailableShells(): Promise<
 /** Find the given shell or the default if the given shell can't be found. */
 export async function findShellOrDefault(shell: Shell): Promise<AnyFoundShell> {
   const available = await getAvailableShells()
-  const found = available.find(s => s.shell === shell)
-  if (found) {
-    return found
-  } else {
-    return available.find(s => s.shell === Default)!
+  const found =
+    available.find(s => s.shell === shell) ??
+    available.find(s => s.shell === Default) ??
+    // Linux distributions don't share a default terminal, so the default
+    // shell may well not be installed.
+    available.at(0)
+
+  if (found === undefined) {
+    const label = __DARWIN__ ? 'Settings' : 'Options'
+    throw new ShellError(
+      `Could not find a supported shell. Please open ${label} and configure a custom shell.`
+    )
   }
+
+  return found
 }
 
 /** Launch the given shell at the path. */

@@ -47,6 +47,7 @@ import {
   PullRequestDatabase,
 } from '../lib/databases'
 import { shellNeedsPatching, updateEnvironmentForProcess } from '../lib/shell'
+import { useSystemCABundleSync } from '../lib/system-ca-bundle'
 import { installDevGlobals } from './install-globals'
 import { reportUncaughtException, sendErrorReport } from './main-process-proxy'
 import { getOS } from '../lib/get-os'
@@ -93,6 +94,8 @@ migrateRendererGUID()
 if (shellNeedsPatching(process)) {
   updateEnvironmentForProcess()
 }
+
+useSystemCABundleSync()
 
 enableSourceMaps()
 

@@ -351,6 +351,11 @@ export class Integrations extends React.Component<
   }
 
   private renderCopilotApp() {
+    if (__LINUX__) {
+      // The GitHub Copilot app is only available for macOS and Windows.
+      return null
+    }
+
     return (
       <fieldset>
         <legend>

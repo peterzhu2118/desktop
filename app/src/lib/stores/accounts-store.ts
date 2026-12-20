@@ -393,6 +393,15 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
             `GitHub Desktop was unable to store the account token in the keychain. Please check you have unlocked access to the 'login' keychain.`
           )
         )
+      } else if (__LINUX__) {
+        // Credentials are stored through libsecret, which fails when no
+        // Secret Service (such as GNOME Keyring or KWallet) is available.
+        const detail = e instanceof Error ? ` (${e.message})` : ''
+        this.emitError(
+          new Error(
+            `GitHub Desktop was unable to store the account token in your keyring${detail}. Please check that a keyring service, such as GNOME Keyring or KWallet, is running and unlocked.`
+          )
+        )
       } else {
         this.emitError(
           new Error('Unable to save GitHub credentials in secure storage.')

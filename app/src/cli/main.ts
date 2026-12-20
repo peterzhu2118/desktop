@@ -26,6 +26,12 @@ const run = (...args: Array<string>) => {
       .on('error', cb)
       .on('exit', code => (process.exitCode = code ?? process.exitCode))
       .unref()
+  } else if (process.platform === 'linux') {
+    // The github wrapper script runs this file with ELECTRON_RUN_AS_NODE using
+    // Desktop's own executable, so execPath is the binary to launch.
+    spawn(process.execPath, args, { detached: true, stdio: 'ignore' })
+      .on('error', cb)
+      .unref()
   } else {
     throw new Error('Unsupported platform')
   }

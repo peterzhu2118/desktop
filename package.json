@@ -113,6 +113,7 @@
   "devDependencies": {
     "ajv": "^8.17.1",
     "@electron-forge/core": "8.0.1",
+    "@electron-forge/maker-base": "8.0.1",
     "@electron-forge/maker-squirrel": "8.0.1",
     "@electron-forge/maker-zip": "8.0.1",
     "@electron-forge/shared-types": "8.0.1",

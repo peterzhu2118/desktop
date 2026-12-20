@@ -42,11 +42,20 @@ function isWindowsOpenSSHUseEnabled() {
  * context (OS and user settings).
  */
 export async function getSSHEnvironment() {
-  const baseEnv = {
-    SSH_ASKPASS: getDesktopAskpassTrampolinePath(),
-    // DISPLAY needs to be set to _something_ so ssh actually uses SSH_ASKPASS
-    DISPLAY: '.',
-  }
+  const baseEnv = __LINUX__
+    ? {
+        SSH_ASKPASS: getDesktopAskpassTrampolinePath(),
+        // Linux desktops have a real DISPLAY, which programs Git runs, such as
+        // gpg's pinentry, need. OpenSSH 8.4 and later use SSH_ASKPASS without
+        // a DISPLAY, and even with a terminal, when this is set to force.
+        SSH_ASKPASS_REQUIRE: 'force',
+        DISPLAY: process.env.DISPLAY || '.',
+      }
+    : {
+        SSH_ASKPASS: getDesktopAskpassTrampolinePath(),
+        // DISPLAY needs to be set to _something_ so ssh actually uses SSH_ASKPASS
+        DISPLAY: '.',
+      }
 
   const canUseWindowsSSH = await isWindowsOpenSSHAvailable()
   if (canUseWindowsSSH && isWindowsOpenSSHUseEnabled()) {

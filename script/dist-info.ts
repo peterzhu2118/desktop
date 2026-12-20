@@ -26,10 +26,17 @@ export function getExecutableName() {
   if (process.platform === 'win32') {
     return `${getWindowsIdentifierName()}${suffix}`
   } else if (process.platform === 'linux') {
-    return 'desktop'
+    // This name is visible outside the install directory (/usr/bin, the
+    // .desktop file, the AppArmor profile), so it needs to be unambiguous.
+    return `${getLinuxPackageName()}${suffix}`
   } else {
     return productName
   }
+}
+
+/** The Debian package name, without the development suffix. */
+export function getLinuxPackageName() {
+  return 'github-desktop'
 }
 
 export function getOSXZipName() {

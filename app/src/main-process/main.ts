@@ -16,6 +16,7 @@ import * as Fs from 'fs'
 import { AppWindow } from './app-window'
 import { buildDefaultMenu, getAllMenuItems } from './menu'
 import { shellNeedsPatching, updateEnvironmentForProcess } from '../lib/shell'
+import { useSystemCABundleSync } from '../lib/system-ca-bundle'
 import { parseAppURL } from '../lib/parse-app-url'
 import {
   handleSquirrelEvent,
@@ -204,6 +205,8 @@ if (!handlingSquirrelEvent) {
 if (shellNeedsPatching(process)) {
   updateEnvironmentForProcess()
 }
+
+useSystemCABundleSync()
 
 app.on('will-finish-launching', () => {
   // macOS only

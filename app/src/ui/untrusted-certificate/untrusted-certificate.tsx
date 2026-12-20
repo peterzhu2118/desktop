@@ -58,16 +58,31 @@ export class UntrustedCertificate extends React.Component<
               domain.
             </li>
           </ul>
-          <p>
-            If you are unsure of what to do, cancel and contact your system
-            administrator.
-          </p>
+          {__LINUX__ ? (
+            <p>
+              GitHub Desktop can't add certificates on Linux. If you trust this
+              server, ask your system administrator how to add its certificate
+              to your system's trusted certificates.
+            </p>
+          ) : (
+            <p>
+              If you are unsure of what to do, cancel and contact your system
+              administrator.
+            </p>
+          )}
         </DialogContent>
         <DialogFooter>
-          <OkCancelButtonGroup
-            destructive={true}
-            okButtonText={__DARWIN__ ? 'View Certificate' : 'Add certificate'}
-          />
+          {__LINUX__ ? (
+            <OkCancelButtonGroup
+              okButtonText="Close"
+              cancelButtonVisible={false}
+            />
+          ) : (
+            <OkCancelButtonGroup
+              destructive={true}
+              okButtonText={__DARWIN__ ? 'View Certificate' : 'Add certificate'}
+            />
+          )}
         </DialogFooter>
       </Dialog>
     )
@@ -75,6 +90,10 @@ export class UntrustedCertificate extends React.Component<
 
   private onContinue = () => {
     this.props.onDismissed()
+    if (__LINUX__) {
+      // There's no system certificate trust dialog to show on Linux.
+      return
+    }
     this.props.onContinue(this.props.certificate)
   }
 }

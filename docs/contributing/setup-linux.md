@@ -36,9 +36,9 @@ Python 3 series.
 There are some additional dependencies which are required as part of building
 and running GitHub Desktop locally:
 
- - `libsecret-1.so.0` for reading and writing credentials using [`keytar`](https://github.com/atom/node-keytar)
- - `libXss.so.1` - the library for the X11 screen saver extension
- - `libgconf-2-4.so.4` - library for accessing GNOME configuration database
+ - A C/C++ toolchain and `make` for building native modules
+ - `libsecret-1.so.0` for reading and writing credentials using [`keytar`](https://github.com/atom/node-keytar),
+   and a Secret Service provider (such as GNOME Keyring or KWallet) at runtime
 
 Where to find these will vary based on your distribution, but below are some
 examples of distributions we've tested.
@@ -46,14 +46,36 @@ examples of distributions we've tested.
 ### Fedora 26 and later
 
 ```shellsession
-$ sudo dnf install -y libsecret-devel libXScrnSaver
+$ sudo dnf install -y gcc-c++ make libsecret-devel
 ```
 
-### Ubuntu 14.04 and later
+### Ubuntu
 
 ```shellsession
-$ sudo apt install libsecret-1-dev libgconf-2-4
+$ sudo apt install build-essential python3 libsecret-1-dev
 ```
+
+Ubuntu's own `nodejs` package may be older than the version in `.nvmrc` and
+doesn't include npm, so install Node.js from one of the sources above.
+
+## Packaging
+
+`npm run package` builds a Debian package (`.deb`) from the app built by
+`npm run build:prod`, and needs `dpkg-deb` (part of `dpkg`). Run both commands
+with the same `NODE_ENV`: development builds are packaged as
+`github-desktop-dev`, which installs alongside the `github-desktop` package.
+
+```shellsession
+$ npm run build:prod
+$ npm run package
+$ sudo apt install ./dist/github-desktop_*.deb
+```
+
+The package installs the app in `/usr/lib/github-desktop`, the `github-desktop`
+and `github` commands in `/usr/bin`, and a desktop entry that handles Desktop's
+URL schemes, which signing in through the browser depends on. On Ubuntu 24.04
+and later, which restrict unprivileged user namespaces, it also installs an
+AppArmor profile so Chromium's sandbox works, unless the system already has one.
 
 ## Back to setup
 

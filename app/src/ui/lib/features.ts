@@ -30,10 +30,11 @@ function featureFlag(
  *
  *  features/should-render-application-menu
  *
- * Default: false on macOS, true on other platforms.
+ * Default: true on Windows only. macOS and Linux use the native menu bar, so
+ * the custom menu's Alt key handling would act on a menu that isn't shown.
  */
 export const shouldRenderApplicationMenu = featureFlag(
   'should-render-application-menu',
-  __DARWIN__ ? false : true,
+  __WIN32__,
   true
 )

@@ -42,6 +42,11 @@ async function main() {
     JSON.stringify({
       ...appPackage,
       productName: getProductName(),
+      // Electron uses this on Linux to find the installed .desktop file, for
+      // registering URL scheme handlers and for the window's app_id/WM_CLASS.
+      ...(process.platform === 'linux'
+        ? { desktopName: `${getExecutableName()}.desktop` }
+        : {}),
       dependencies: {},
       devDependencies: { electron: buildPackage.devDependencies.electron },
     })

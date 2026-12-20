@@ -207,11 +207,14 @@ export class CrashApp extends React.Component<CrashAppProps, ICrashAppState> {
   public render() {
     return (
       <div id="crash-app">
-        <TitleBar
-          showAppIcon={false}
-          titleBarStyle="light"
-          windowState={this.state.windowState}
-        />
+        {/* Linux windows have a native frame, like the main window. */}
+        {!__LINUX__ && (
+          <TitleBar
+            showAppIcon={false}
+            titleBarStyle="light"
+            windowState={this.state.windowState}
+          />
+        )}
         <main>
           {this.renderTitle()}
           {this.renderDescription()}
